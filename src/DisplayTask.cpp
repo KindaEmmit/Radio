@@ -1,9 +1,11 @@
 /*
  * DisplayTask.cpp
  */
+#include <Arduino_FreeRTOS.h>
+#include <LiquidCrystal.h>
 
 
-
+#include <lib/FreeRTOS-Kernel-v10.5.1/mpu_wrappers.h>
 void DisplayTask(void *pvParameters) {
     /* TODO */
     /*gets global variables from volume and tuner control (just reads, doesn't update)*/
@@ -16,6 +18,6 @@ void DisplayTask(void *pvParameters) {
     //help
     
 
-    //vTaskDelay(pdms_to_ticks(250));
+    vTaskDelay(pdMS_TO_TICKS(250));
     
 }

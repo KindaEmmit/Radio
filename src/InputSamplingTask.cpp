@@ -2,6 +2,7 @@
  * InputSamplingTask.cpp
  */
 //#include "utils.h"
+#include <Arduino_FreeRTOS.h>
 
 
 
@@ -18,6 +19,6 @@ void InputSamplingTask(void *pvParameters) {
 
     
 
-    vTaskDelay();
+    vTaskDelay(pdMS_TO_TICKS(25));
     
 }

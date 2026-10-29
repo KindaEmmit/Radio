@@ -1,3 +1,7 @@
+#include <Arduino_FreeRTOS.h>
+
+
+
 void VolumeControlTask(void *pvParameters) {
     /* TODO */
 
@@ -9,6 +13,6 @@ void VolumeControlTask(void *pvParameters) {
 
     
 
-    vTaskDelay();
+    vTaskDelay(pdMS_TO_TICKS(100));
     
 }
