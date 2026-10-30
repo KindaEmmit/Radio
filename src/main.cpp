@@ -2,17 +2,27 @@
  * main.cpp
  */
 #include <Arduino_FreeRTOS.h>
-#include <taskHeaders.h>
-#include <taskDefs.h>
+#include <Wire.h>
+#include "taskHeaders.h"
+#include "taskDefs.h"
 
-//other inclusions that are more specific to other tasks, not exactly main
-#include <semphr.h>                     //
-#include <Wire.h>                       //
-#include <LiquidCrystal.h>              //display
-#include <Adafruit_DS3502.h>            //
+
+//semaphore creation in main
+SemaphoreHandle_t mutex_for_data;
+SemaphoreHandle_t mutex_for_i2c;
 
 void setup() {
     Serial.begin(115200); //cntrl + , to find IntelliSense engine defualt -> parser to turn off error message.
+    Wire.begin();
+    lcd.begin(16,2);
+    ds3502.begin();
+    pinMode(POWER_BUTTON_PIN, INPUT_PULLUP);
+
+
+
+    //mutex(s)
+    mutex_for_data = xSemaphoreCreateMutex();
+    mutex_for_i2c = xSemaphoreCreateMutex();
 
     /* TODO */
     
