@@ -15,7 +15,10 @@
 //LCD screen attached to A4 and A5
 
 
-//FM values (min and max in .0mHz)
+//FM values (min and max in .1 MHz) (United States  88.0 MHz to 108.0 MHz)
+#define FM_LOW = 880
+#define FM_HIGH = 1080
 
+//states or mutex go here maybe
 
 #endif taskDefs
