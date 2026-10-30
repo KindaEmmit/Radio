@@ -5,6 +5,12 @@
 #include <taskHeaders.h>
 #include <taskDefs.h>
 
+//other inclusions that are more specific to other tasks, not exactly main
+#include <semphr.h>                     //
+#include <Wire.h>                       //
+#include <LiquidCrystal.h>              //display
+#include <Adafruit_DS3502.h>            //
+
 void setup() {
     Serial.begin(115200); //cntrl + , to find IntelliSense engine defualt -> parser to turn off error message.
 
