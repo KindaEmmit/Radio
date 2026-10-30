@@ -16,7 +16,7 @@ void InputSamplingTask(void *pvParameters) {
     • Pin 2 (Middle Terminal): Wiper (Output / Signal). This pin moves along the carbon film as you turn the shaft.
     • Pin 3 (Right Terminal): Reference Voltage (\(V_{CC}\) / Input) or the opposite end of the resistive track.    
     */
-
+    
     
 
     vTaskDelay(pdMS_TO_TICKS(25));

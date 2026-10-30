@@ -11,6 +11,10 @@ void VolumeControlTask(void *pvParameters) {
     • Pin 3 (Right Terminal): Reference Voltage (\(V_{CC}\) / Input) or the opposite end of the resistive track.    
     */
 
+
+    //mutex here
+    //write data
+    //mutex here
     
 
     vTaskDelay(pdMS_TO_TICKS(100));

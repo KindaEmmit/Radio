@@ -17,18 +17,12 @@ void DisplayTask(void *pvParameters) {
     */
 
 
-    //help
-    //DFR0063 shield wiring (4-bit mode): RS=8, E=9, D4 D5 D6 D7 = 4,5,6,7
-    /*
-    D0-3 can be ommitted, says Screen in 4bit mode
-    RS # where # is the pin connected to arduino RS
-    E # where # is the pin that dictates if strobe is enabled
-    RW # isn't present, thus by default it is grounded
-    */
-    LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
 
 
-    
+    //mutex here
+    //display data
+    //mutex here
+
 
     
 

@@ -11,6 +11,10 @@ void TunerControlTask(void *pvParameters) {
     • Pin 3 (Right Terminal): Reference Voltage (\(V_{CC}\) / Input) or the opposite end of the resistive track.    
     */
     
+
+    //mutex here
+    //write value 
+    //end mutex
     
 
     vTaskDelay(pdMS_TO_TICKS(100));

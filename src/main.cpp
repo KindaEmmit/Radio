@@ -6,10 +6,29 @@
 #include "taskHeaders.h"
 #include "taskDefs.h"
 
+Volatile int  freqValue   = 1000;
+Volatile int  volumeValue = 4;
+Volatile bool radioOnOff  = true;
+
+
 
 //semaphore creation in main
 SemaphoreHandle_t mutex_for_data;
 SemaphoreHandle_t mutex_for_i2c;
+
+
+//DFR0063 shield wiring (4-bit mode): RS=8, E=9, D4 D5 D6 D7 = 4,5,6,7
+/*
+D0-3 can be ommitted, says Screen in 4bit mode
+RS # where # is the pin connected to arduino RS
+E # where # is the pin that dictates if strobe is enabled
+RW # isn't present, thus by default it is grounded
+*/
+LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
+    
+Adafruit_DS3502 ds3502;
+
+
 
 void setup() {
     Serial.begin(115200); //cntrl + , to find IntelliSense engine defualt -> parser to turn off error message.
@@ -24,14 +43,10 @@ void setup() {
     mutex_for_data = xSemaphoreCreateMutex();
     mutex_for_i2c = xSemaphoreCreateMutex();
 
-    /* TODO */
     
-    //set five LED pins to OUTPUT 
-    //pinMode(WING_LIGHT_LED, OUTPUT);
     
 
-    //and the three button pins to INPUT_PULLUP
-    //pinMode(GEAR_BUTTON, INPUT_PULLUP);
+
     
     
     
