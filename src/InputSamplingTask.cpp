@@ -19,6 +19,6 @@ void InputSamplingTask(void *pvParameters) {
     
     
 
-    vTaskDelay(pdMS_TO_TICKS(25));
+    vTaskDelay(pdMS_TO_TICKS(50));
     
 }
