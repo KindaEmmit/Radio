@@ -26,7 +26,7 @@ RW # isn't present, thus by default it is grounded
 */
 LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
     
-Adafruit_DS3502 ds3502;
+Adafruit_DS3502 ds3502; //incase we don't use, feel free to delete.
 
 
 
