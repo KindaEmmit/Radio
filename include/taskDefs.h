@@ -15,6 +15,12 @@
 #define PRIORITY_LOW  1
 
 
+//button digital connection pins
+#define PowerButtonDigital = 10
+#define JumpButtonDigital = 9
+#define SaveButtonDigital = 8
+
+
 //Pins, lots of pins
 #define TUNER_KNOB_PIN  A1
 #define VOLUME_KNOB_PIN  A2
@@ -32,6 +38,7 @@ extern int freqValue;
 extern int volumeValue;
 extern bool radioOnOff;
 extern int favoriteStation;
+extern bool goFavoriteStation;
 
 //states or mutex go here maybe
 extern SemaphoreHandle_t mutex_for_data;
