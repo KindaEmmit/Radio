@@ -8,6 +8,6 @@ void InputSamplingTask (void *pvParameters);
 void TunerControlTask (void *pvParameters);
 void VolumeControlTask (void *pvParameters);
 void PowerButtonTask (void *pvParameters);
-
+void SaveStateTask (void *pvParameters);
 
 #endif

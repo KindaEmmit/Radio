@@ -11,3 +11,6 @@ C: I've done some research, and it seems that Arduino has a library for interfac
 C: Additionally, rather than connecting the volume knob directly to 5V, I feel it would make more sense to connect the knob's input directly to the audio signal. That way we can directly change the
    audio signal strength before passing it into the amplifier. The only drawback of this is that I don't believe we will be able to read from the knob anymore to display the volume level on the LCD, 
    but I think it may still be worthwile to consider.
+
+
+E: I added the SaveStateTask to header and made task file, as well as added the definition to main.cpp. I further created the global (extern) int favoriteStation to be saved to and read when needed.

@@ -31,6 +31,7 @@
 extern int freqValue;
 extern int volumeValue;
 extern bool radioOnOff;
+extern int favoriteStation;
 
 //states or mutex go here maybe
 extern SemaphoreHandle_t mutex_for_data;

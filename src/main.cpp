@@ -34,7 +34,7 @@ void setup() {
     Serial.begin(115200); //cntrl + , to find IntelliSense engine defualt -> parser to turn off error message.
     Wire.begin();
     lcd.begin(16,2);
-    ds3502.begin();
+    ds3502.begin();                             //might not need adafruit stuff so can delete probably
     pinMode(POWER_BUTTON_PIN, INPUT_PULLUP);
 
 
@@ -59,7 +59,7 @@ void setup() {
     xTaskCreate(InputSamplingTask, "InputT", 256, NULL, PRIORITY_MID, NULL);
     xTaskCreate(DisplayTask, "DisplayT", 256, NULL, PRIORITY_LOW, NULL);
     
-    
+    xTaskCreate(SaveStateTask, "SaveStateT", 256, NULL, PRIORITY_HIGH, NULL);           //I set priority to high, as it relies on a button press
 
    
 
