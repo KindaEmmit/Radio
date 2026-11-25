@@ -9,6 +9,9 @@
 #include <LiquidCrystal.h>
 #include <Adafruit_DS3502.h>
 
+#include <Wire.h>
+#include <TEA5767Radio.h>
+
 //Task Priority
 #define PRIORITY_HIGH  3
 #define PRIORITY_MID  2
@@ -39,6 +42,11 @@ extern int volumeValue;
 extern bool radioOnOff;
 extern int favoriteStation;
 extern bool goFavoriteStation;
+
+
+//radio creation
+#define TEA5767Radio radio = TEA5767Radio();
+
 
 //states or mutex go here maybe
 extern SemaphoreHandle_t mutex_for_data;

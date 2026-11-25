@@ -3,8 +3,10 @@
  */
 //#include "utils.h"
 #include <Arduino_FreeRTOS.h>
+#include <Wire.h>
+#include <TEA5767Radio.h>
 
-
+volatile int oldFreq = 899;
 
 void InputSamplingTask(void *pvParameters) {
     /* TODO */
@@ -19,6 +21,13 @@ void InputSamplingTask(void *pvParameters) {
     
 
     //do stuff with the TEA library
+    if(xSemaphoreTake(mutex_for_data, portMAX_DELAY) == pdTRUE){ //might need to make this i2c mutex
+        if(oldFreq != freqValue){
+            radio.setFrequency(freqValue/10.0);
+        }
+        xSemaphoreGive(mutex_for_data);
+    }    
+
     
 
     vTaskDelay(pdMS_TO_TICKS(50));
