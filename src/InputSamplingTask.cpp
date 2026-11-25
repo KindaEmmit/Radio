@@ -17,6 +17,8 @@ void InputSamplingTask(void *pvParameters) {
     • Pin 3 (Right Terminal): Reference Voltage (\(V_{CC}\) / Input) or the opposite end of the resistive track.    
     */
     
+
+    //do stuff with the TEA library
     
 
     vTaskDelay(pdMS_TO_TICKS(50));
