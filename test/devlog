@@ -31,3 +31,5 @@ E: volume control task is defunct as we are unable to read data from it. Volume 
 
 
 E: I'm currently working on SaveStateTask and TunerControlTask
+
+E: Currenlty Working on displayTask

@@ -62,7 +62,7 @@ void setup() {
     xTaskCreate(InputSamplingTask, "InputT", 256, NULL, PRIORITY_MID, NULL);
     xTaskCreate(DisplayTask, "DisplayT", 256, NULL, PRIORITY_LOW, NULL);
     
-    xTaskCreate(SaveStateTask, "SaveStateT", 256, NULL, PRIORITY_HIGH, NULL);           //I set priority to high, as it relies on a button press
+    xTaskCreate(SaveStateTask, "SaveStateT", 256, NULL, PRIORITY_MID, NULL);           //I set priority to mid, as it's less of an interrupt than power
 
    
 

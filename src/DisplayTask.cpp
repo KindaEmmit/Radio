@@ -3,8 +3,10 @@
  */
 #include <Arduino_FreeRTOS.h>
 #include <LiquidCrystal.h> //https://docs.arduino.cc/libraries/liquidcrystal/
+//#include <string.h>
 
-
+volatile int prevFreq = 899; //placeHolder From Cousin
+volatile int prevFav = 899;
 #include <lib/FreeRTOS-Kernel-v10.5.1/mpu_wrappers.h>
 void DisplayTask(void *pvParameters) {
     /* TODO */
@@ -15,7 +17,29 @@ void DisplayTask(void *pvParameters) {
 
     Display Look: FM XXX.X VYY
     */
+    int currentFrequency = 0;
+    int currentFavorite = 0;
 
+    if(xSemaphoreTake(mutex_for_data, portMAX_DELAY) == pdTRUE){
+        currentFrequency = freqValue;
+        currentFavorite = favoriteStation;
+        xSemaphoreGive(mutex_for_data);
+    }    
+
+    if(prevFreq != currentFrequency || prevFav != currentFavorite){
+        prevFreq = currentFrequency;
+        prevFav = currentFavorite;
+        lcd.clear();
+        
+
+
+        //string total 
+        //strcat
+
+        String cumulative_string = "FM " + String(currentFrequency/10) + "." + String(currentFrequency%10) + "\nFav FM " + String(currentFavorite/10) + "." + String(currentFavorite%10);
+        lcd.print(cumulative_string); //print //might need string library 
+        
+    }
 
 
 
