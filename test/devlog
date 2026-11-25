@@ -28,3 +28,6 @@ E&C: PHYSICAL BOARD CONNECTIONS:
 
 
 E: volume control task is defunct as we are unable to read data from it. Volume is purley hardware.
+
+
+E: I'm currently working on SaveStateTask and TunerControlTask

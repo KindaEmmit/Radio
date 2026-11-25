@@ -47,7 +47,9 @@ void setup() {
     
     
     //hardware enabler
-    
+    pinMode(SaveButtonDigital, INPUT_PULLUP);
+    pinMode(PowerButtonDigital, INPUT_PULLUP);
+    pinMode(JumpButtonDigital, INPUT_PULLUP);
     
     
     
