@@ -9,7 +9,8 @@
 Volatile int  freqValue   = 1000;
 Volatile int  volumeValue = 4;
 Volatile bool radioOnOff  = true;
-
+Volatile int favoriteStation = 899;             //placeholder favorite station my cousin came up with
+Volatile bool goFavoriteStation = false;
 
 
 //semaphore creation in main
@@ -45,8 +46,8 @@ void setup() {
 
     
     
-
-
+    //hardware enabler
+    
     
     
     

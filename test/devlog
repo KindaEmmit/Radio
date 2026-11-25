@@ -25,3 +25,6 @@ E&C: PHYSICAL BOARD CONNECTIONS:
     - PowerButtonDigital = 10
     - JumpButtonDigital = 9
     - SaveButton Digital = 8
+
+
+E: volume control task is defunct as we are unable to read data from it. Volume is purley hardware.

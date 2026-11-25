@@ -16,9 +16,9 @@
 
 
 //button digital connection pins
-#define PowerButtonDigital = 10
-#define JumpButtonDigital = 9
-#define SaveButtonDigital = 8
+#define PowerButtonDigital  10
+#define JumpButtonDigital  9
+#define SaveButtonDigital  8
 
 
 //Pins, lots of pins
