@@ -13,7 +13,7 @@ volatile bool goFavoriteStation = false;
 TEA5767Radio radio = TEA5767Radio();
 
 
-TaskHandle_t displayHandle, tunerHandle, saveStateHandle, inputHandle;
+TaskHandle_t displayHandle, tunerHandle, saveStateHandle, inputHandle; //<-- only used if we go through with power  button stuff
 
 
 //semaphore creation in main
@@ -38,13 +38,13 @@ void setup() {
     Serial.begin(115200); //cntrl + , to find IntelliSense engine defualt -> parser to turn off error message.
     Wire.begin();
     lcd.begin(16,2);
-    pinMode(POWER_BUTTON_PIN, INPUT_PULLUP);
+    
 
 
 
     //mutex(s)
     mutex_for_data = xSemaphoreCreateMutex(); //<-- This is red for some reason, compiling suggests the use of xSemaphoreCreateBinary() instead, but I think we want a mutex for the data, not a binary semaphore.
-                                                
+
     
     //mutex_for_i2c = xSemaphoreCreateMutex();
 

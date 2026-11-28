@@ -11,23 +11,25 @@ void PowerButtonTask(void *pvParameters) {
 
     //set previously pressed to false
 
-
-    //LOOP
-    //get current button status
-    //check if pressed and NOT previously pressed
-    radioOnOff = !radioOnOff;
-    if(radioOnOff){//on
+    for(;;){
+        //LOOP
+        //get current button status
+        //check if pressed and NOT previously pressed
+        radioOnOff = !radioOnOff;
+        if(radioOnOff){//on
         //lcd on, mutex enter, resume tasks, volume old volume
 
-    } else {//off
-        //lcd off, mutex enter, suspend tasks, volume zero
+        } else {//off
+            //lcd off, mutex enter, suspend tasks, volume zero
+
+        }
+        //prevPressed = pressed
+        //end loop
+        
+        
+
+        vTaskDelay(pdMS_TO_TICKS(50));
 
     }
-    //prevPressed = pressed
-    //end loop
-    
-    
 
-    vTaskDelay(pdMS_TO_TICKS(50));
-    
 }

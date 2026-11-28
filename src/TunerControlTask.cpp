@@ -11,26 +11,29 @@ void TunerControlTask(void *pvParameters) {
     • Pin 2 (Middle Terminal): Wiper (Output / Signal). This pin moves along the carbon film as you turn the shaft.
     • Pin 3 (Right Terminal): Reference Voltage (\(V_{CC}\) / Input) or the opposite end of the resistive track.    
     */
-    int analogValue = analogRead(TUNER_KNOB_PIN);
-    int digitalValue = map(analogValue, 0, 1023, FM_LOW, FM_HIGH);
 
-    //might be able to streamline this by only entering mutex after 'if(goFavoriteStation)' and 'else if(digitalValue >= ...)'
+    for(;;){
+        int analogValue = analogRead(TUNER_KNOB_PIN);
+        int digitalValue = map(analogValue, 0, 1023, FM_LOW, FM_HIGH);
+
+        //might be able to streamline this by only entering mutex after 'if(goFavoriteStation)' and 'else if(digitalValue >= ...)'
 
 
-    //mutex here
-    if(xSemaphoreTake(mutex_for_data, portMAX_DELAY) == pdTRUE){
-        if(goFavoriteStation){                  //write value 
-            freqValue = favoriteStation;
-            previous_station = freqValue;
-            goFavoriteStation = false;
-        }else if(digitalValue >= (previous_station+3) || digitalValue <= (previous_station-3)){ //the +/- 3 is to help ignore noise 
-            freqValue = digitalValue;
-            previous_station = freqValue;
+        //mutex here
+        if(xSemaphoreTake(mutex_for_data, portMAX_DELAY) == pdTRUE){
+            if(goFavoriteStation){                  //write value 
+                freqValue = favoriteStation;
+                previous_station = freqValue;
+                goFavoriteStation = false;
+            }else if(digitalValue >= (previous_station+3) || digitalValue <= (previous_station-3)){ //the +/- 3 is to help ignore noise 
+                freqValue = digitalValue;
+                previous_station = freqValue;
+            }
+            //end mutex
+            xSemaphoreGive(mutex_for_data);
         }
-        //end mutex
-        xSemaphoreGive(mutex_for_data);
-    }
 
-    vTaskDelay(pdMS_TO_TICKS(100));
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
     
 }

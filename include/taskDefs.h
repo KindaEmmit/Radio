@@ -21,15 +21,15 @@
 
 
 //button digital connection pins
-#define PowerButtonDigital  10
-#define JumpButtonDigital  9
+#define PowerButtonDigital 9
+#define JumpButtonDigital  7
 #define SaveButtonDigital  8
 
 
 //Pins, lots of pins
 #define TUNER_KNOB_PIN  A1
 #define VOLUME_KNOB_PIN  A2
-#define POWER_BUTTON_PIN  2
+
 //LCD screen attached to A4 and A5
 
 

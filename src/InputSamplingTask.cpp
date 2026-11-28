@@ -20,17 +20,17 @@ void InputSamplingTask(void *pvParameters) {
     • Pin 3 (Right Terminal): Reference Voltage (\(V_{CC}\) / Input) or the opposite end of the resistive track.    
     */
     
-
+    for(;;){
     //do stuff with the TEA library
-    if(xSemaphoreTake(mutex_for_data, portMAX_DELAY) == pdTRUE){ //might need to make this i2c mutex
-        if(oldFreq != freqValue){
-            radio.setFrequency(freqValue/10.0);
-        }
-        xSemaphoreGive(mutex_for_data);
-    }    
+        if(xSemaphoreTake(mutex_for_data, portMAX_DELAY) == pdTRUE){ //might need to make this i2c mutex
+            if(oldFreq != freqValue){
+                radio.setFrequency(freqValue/10.0);
+            }
+            xSemaphoreGive(mutex_for_data);
+        }    
 
-    
+        
 
-    vTaskDelay(pdMS_TO_TICKS(50));
-    
+        vTaskDelay(pdMS_TO_TICKS(50));
+    }
 }
