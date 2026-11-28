@@ -1,7 +1,7 @@
 #include <Arduino_FreeRTOS.h>
 #include "taskDefs.h"
 
-volatile int previous_station = 899;
+volatile int previous_station = -5;
 
 void TunerControlTask(void *pvParameters) {
     /* TODO */
@@ -27,7 +27,7 @@ void TunerControlTask(void *pvParameters) {
                 freqValue = favoriteStation;
                 previous_station = freqValue;
                 goFavoriteStation = false;
-            }else if(freqValue >= (previous_station) || freqValue <= (previous_station)){ //the +/- 3 is to help ignore noise 
+            }else if(abs(freqValue - previous_station) > 3){ //the +/- 3 is to help ignore noise 
                 freqValue++;
                 previous_station = freqValue;
             }

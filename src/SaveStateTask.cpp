@@ -26,10 +26,12 @@ void SaveStateTask(void *pvParameters) {
                 xSemaphoreGive(mutex_for_data);
             }    
 
-        }else if(JumpButton_state == LOW && previouslyPressed != 2){        
+        }else if(JumpButton_state == LOW && previouslyPressed != 2){  
+            if(xSemaphoreTake(mutex_for_data, portMAX_DELAY) == pdTRUE){      
                 goFavoriteStation = true;
                 previouslyPressed = 2;
                 xSemaphoreGive(mutex_for_data);
+            }    
         }else{
             previouslyPressed = 0;
         }
