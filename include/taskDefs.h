@@ -7,7 +7,6 @@
 #include <Arduino_FreeRTOS.h>
 #include <semphr.h>
 #include <LiquidCrystal.h>
-#include <Adafruit_DS3502.h>
 
 #include <Wire.h>
 #include <TEA5767Radio.h>
@@ -45,7 +44,8 @@ extern bool goFavoriteStation;
 
 
 //radio creation
-#define TEA5767Radio radio = TEA5767Radio();
+extern TEA5767Radio radio;
+
 
 
 //states or mutex go here maybe
@@ -57,12 +57,13 @@ extern SemaphoreHandle_t mutex_for_i2c;
 //in taskHeaders we create tasks that return a TaskHandle_t, which we can then name and use to disable/delete tasks
 //https://www.freertos.org/Documentation/02-Kernel/04-API-references/01-Task-creation/00-TaskHandle
 //https://www.freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/07-vTaskSuspend <--vTaskSuspend
-extern TaskHandle_t displayHandle, tunerHandle, volumeHandle, inputHandle;
+extern TaskHandle_t displayHandle, tunerHandle, saveStateHandle, inputHandle;
+
+//may not need as we may or may not keep power button functionality^^
 
 
 extern LiquidCrystal lcd;
-extern Adafruit_DS3502 ds3502;
 
 
 
-#endif taskDefs
+#endif

@@ -3,7 +3,7 @@
  */
 
 #include <Arduino_FreeRTOS.h>
-
+#include "taskDefs.h"
 
 
 void PowerButtonTask(void *pvParameters) {

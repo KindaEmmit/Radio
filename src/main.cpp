@@ -6,11 +6,15 @@
 #include "taskHeaders.h"
 #include "taskDefs.h"
 
-Volatile int  freqValue   = 1000;
-Volatile int  volumeValue = 4;
-Volatile bool radioOnOff  = true;
-Volatile int favoriteStation = 899;             //placeholder favorite station my cousin came up with
-Volatile bool goFavoriteStation = false;
+volatile int  freqValue   = 1000;
+volatile int  volumeValue = 4;
+volatile bool radioOnOff  = true;
+volatile int favoriteStation = 899;             //placeholder favorite station my cousin came up with
+volatile bool goFavoriteStation = false;
+TEA5767Radio radio = TEA5767Radio();
+
+
+TaskHandle_t(displayHandle, tunerHandle, saveStateHandle, inputHandle);
 
 
 //semaphore creation in main
@@ -27,7 +31,7 @@ RW # isn't present, thus by default it is grounded
 */
 LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
     
-Adafruit_DS3502 ds3502; //incase we don't use, feel free to delete.
+
 
 
 
@@ -35,7 +39,6 @@ void setup() {
     Serial.begin(115200); //cntrl + , to find IntelliSense engine defualt -> parser to turn off error message.
     Wire.begin();
     lcd.begin(16,2);
-    ds3502.begin();                             //might not need adafruit stuff so can delete probably
     pinMode(POWER_BUTTON_PIN, INPUT_PULLUP);
 
 
@@ -57,7 +60,7 @@ void setup() {
     
     //Tasks
     xTaskCreate(PowerButtonTask, "PowerT", 256, NULL, PRIORITY_HIGH, NULL);             //may need to swap from 256 to larger or smaller number.
-    xTaskCreate(VolumeControlTask, "VolumeT", 256, NULL, PRIORITY_MID, NULL);          //tasks priorty higher # = higher piority? (I thought it was the other way around)
+    //xTaskCreate(VolumeControlTask, "VolumeT", 256, NULL, PRIORITY_MID, NULL);          //tasks priorty higher # = higher piority? (I thought it was the other way around)
     xTaskCreate(TunerControlTask, "TunerT", 256, NULL, PRIORITY_MID, NULL);
     xTaskCreate(InputSamplingTask, "InputT", 256, NULL, PRIORITY_MID, NULL);
     xTaskCreate(DisplayTask, "DisplayT", 256, NULL, PRIORITY_LOW, NULL);

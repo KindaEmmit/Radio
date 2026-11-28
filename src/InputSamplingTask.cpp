@@ -5,6 +5,7 @@
 #include <Arduino_FreeRTOS.h>
 #include <Wire.h>
 #include <TEA5767Radio.h>
+#include "taskDefs.h"
 
 volatile int oldFreq = 899;
 

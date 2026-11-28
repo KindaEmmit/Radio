@@ -3,7 +3,7 @@
  */
 
 #include <Arduino_FreeRTOS.h>
-
+#include "taskDefs.h"
 volatile int previouslyPressed = 0; // 0 = no, 1 = saveState, 2 = jumpTo
 
 
