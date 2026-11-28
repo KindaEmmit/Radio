@@ -21,7 +21,7 @@
 
 
 //button digital connection pins
-#define PowerButtonDigital 9
+//#define PowerButtonDigital 9
 #define JumpButtonDigital  7
 #define SaveButtonDigital  8
 
@@ -59,7 +59,7 @@ extern SemaphoreHandle_t mutex_for_data;
 //in taskHeaders we create tasks that return a TaskHandle_t, which we can then name and use to disable/delete tasks
 //https://www.freertos.org/Documentation/02-Kernel/04-API-references/01-Task-creation/00-TaskHandle
 //https://www.freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/07-vTaskSuspend <--vTaskSuspend
-extern TaskHandle_t displayHandle, tunerHandle, saveStateHandle, inputHandle;
+//extern TaskHandle_t displayHandle, tunerHandle, saveStateHandle, inputHandle;  <-- not needed because removed power
 
 //may not need as we may or may not keep power button functionality^^
 

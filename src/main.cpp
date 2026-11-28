@@ -13,7 +13,7 @@ volatile bool goFavoriteStation = false;
 TEA5767Radio radio = TEA5767Radio();
 
 
-TaskHandle_t displayHandle, tunerHandle, saveStateHandle, inputHandle; //<-- only used if we go through with power  button stuff
+//TaskHandle_t displayHandle, tunerHandle, saveStateHandle, inputHandle; //<-- only used if we go through with power  button stuff
 
 
 //semaphore creation in main
@@ -52,7 +52,7 @@ void setup() {
     
     //hardware enabler
     pinMode(SaveButtonDigital, INPUT_PULLUP);
-    pinMode(PowerButtonDigital, INPUT_PULLUP);
+    //pinMode(PowerButtonDigital, INPUT_PULLUP);
     pinMode(JumpButtonDigital, INPUT_PULLUP);
     
     
@@ -60,7 +60,7 @@ void setup() {
     
     
     //Tasks
-    xTaskCreate(PowerButtonTask, "PowerT", 256, NULL, PRIORITY_HIGH, NULL);             //may need to swap from 256 to larger or smaller number.
+    //xTaskCreate(PowerButtonTask, "PowerT", 256, NULL, PRIORITY_HIGH, NULL);             //may need to swap from 256 to larger or smaller number.
     //xTaskCreate(VolumeControlTask, "VolumeT", 256, NULL, PRIORITY_MID, NULL);          //tasks priorty higher # = higher piority? (I thought it was the other way around)
     xTaskCreate(TunerControlTask, "TunerT", 256, NULL, PRIORITY_MID, NULL);
     xTaskCreate(InputSamplingTask, "InputT", 256, NULL, PRIORITY_MID, NULL);
