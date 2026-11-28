@@ -5,7 +5,7 @@
 
 #include <Arduino.h>
 #include <Arduino_FreeRTOS.h>
-#include <semphr.h>
+//#include <semphr.h>
 #include <LiquidCrystal.h>
 
 #include <Wire.h>
@@ -36,11 +36,10 @@
 
 
 //shared data to be put in semaphor/mutex
-extern int freqValue;
-extern int volumeValue;
-extern bool radioOnOff;
-extern int favoriteStation;
-extern bool goFavoriteStation;
+extern volatile int freqValue;
+extern volatile bool radioOnOff;
+extern volatile int favoriteStation;
+extern volatile bool goFavoriteStation;
 
 
 //radio creation
@@ -50,7 +49,7 @@ extern TEA5767Radio radio;
 
 //states or mutex go here maybe
 extern SemaphoreHandle_t mutex_for_data;
-extern SemaphoreHandle_t mutex_for_i2c;
+//extern SemaphoreHandle_t mutex_for_i2c;
 
 
 //these are to help with disabling in the power button task. 

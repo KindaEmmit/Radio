@@ -7,19 +7,18 @@
 #include "taskDefs.h"
 
 volatile int  freqValue   = 1000;
-volatile int  volumeValue = 4;
 volatile bool radioOnOff  = true;
 volatile int favoriteStation = 899;             //placeholder favorite station my cousin came up with
 volatile bool goFavoriteStation = false;
 TEA5767Radio radio = TEA5767Radio();
 
 
-TaskHandle_t(displayHandle, tunerHandle, saveStateHandle, inputHandle);
+TaskHandle_t displayHandle, tunerHandle, saveStateHandle, inputHandle;
 
 
 //semaphore creation in main
 SemaphoreHandle_t mutex_for_data;
-SemaphoreHandle_t mutex_for_i2c;
+//SemaphoreHandle_t mutex_for_i2c;
 
 
 //DFR0063 shield wiring (4-bit mode): RS=8, E=9, D4 D5 D6 D7 = 4,5,6,7
@@ -44,8 +43,10 @@ void setup() {
 
 
     //mutex(s)
-    mutex_for_data = xSemaphoreCreateMutex();
-    mutex_for_i2c = xSemaphoreCreateMutex();
+    mutex_for_data = xSemaphoreCreateMutex(); //<-- This is red for some reason, compiling suggests the use of xSemaphoreCreateBinary() instead, but I think we want a mutex for the data, not a binary semaphore.
+    
+    
+    //mutex_for_i2c = xSemaphoreCreateMutex();
 
     
     
