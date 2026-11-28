@@ -11,6 +11,9 @@
 #include <Wire.h>
 #include <TEA5767Radio.h>
 
+#define configUSE_MUTEXES 1
+
+
 //Task Priority
 #define PRIORITY_HIGH  3
 #define PRIORITY_MID  2
