@@ -32,3 +32,5 @@ E(3): I'm currently working on SaveStateTask and TunerControlTask
 E(4): Currenlty Working on displayTask
 
 E(5): I worked on InputSamplingTask, however I don't know if we need the i2c mutex anymore since we use a library. Further, although we use Wire.h and the Tea library, we don't actually have it imported, so it won't work until we do that.
+
+E(6): Spent time before 11/28 meeting to figure out why SemaphoreCreateMutex isn't working. I found out that by default #define configUSE_MUTEXES 1 in FreeRTOSConfig.h is set to 0, meaning no mutex allowed. Sounds like an easy fix right? Well... no... because I cannot find the file for the life of me.

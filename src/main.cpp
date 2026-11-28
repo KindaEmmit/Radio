@@ -44,7 +44,7 @@ void setup() {
 
     //mutex(s)
     mutex_for_data = xSemaphoreCreateMutex(); //<-- This is red for some reason, compiling suggests the use of xSemaphoreCreateBinary() instead, but I think we want a mutex for the data, not a binary semaphore.
-    
+                                                
     
     //mutex_for_i2c = xSemaphoreCreateMutex();
 
