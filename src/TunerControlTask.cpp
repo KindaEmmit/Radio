@@ -14,7 +14,9 @@ void TunerControlTask(void *pvParameters) {
 
     for(;;){
         int analogValue = analogRead(TUNER_KNOB_PIN);
-        int digitalValue = map(analogValue, 0, 1023, FM_LOW, FM_HIGH);
+        long digitalValue = map(analogValue, 0, 1023, FM_LOW, FM_HIGH);
+        Serial.println(analogValue);
+        Serial.println(digitalValue);
 
         //might be able to streamline this by only entering mutex after 'if(goFavoriteStation)' and 'else if(digitalValue >= ...)'
 
@@ -25,8 +27,8 @@ void TunerControlTask(void *pvParameters) {
                 freqValue = favoriteStation;
                 previous_station = freqValue;
                 goFavoriteStation = false;
-            }else if(digitalValue >= (previous_station+3) || digitalValue <= (previous_station-3)){ //the +/- 3 is to help ignore noise 
-                freqValue = digitalValue;
+            }else if(freqValue >= (previous_station) || freqValue <= (previous_station)){ //the +/- 3 is to help ignore noise 
+                freqValue++;
                 previous_station = freqValue;
             }
             //end mutex

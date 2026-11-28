@@ -27,7 +27,7 @@
 
 
 //Pins, lots of pins
-#define TUNER_KNOB_PIN  A1
+#define TUNER_KNOB_PIN  A0
 #define VOLUME_KNOB_PIN  A2
 
 //LCD screen attached to A4 and A5

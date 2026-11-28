@@ -10,7 +10,7 @@ volatile int  freqValue   = 1000;
 volatile bool radioOnOff  = true;
 volatile int favoriteStation = 899;             //placeholder favorite station my cousin came up with
 volatile bool goFavoriteStation = false;
-TEA5767Radio radio = TEA5767Radio();
+extern TEA5767Radio radio = TEA5767Radio();
 
 
 //TaskHandle_t displayHandle, tunerHandle, saveStateHandle, inputHandle; //<-- only used if we go through with power  button stuff
@@ -28,7 +28,7 @@ RS # where # is the pin connected to arduino RS
 E # where # is the pin that dictates if strobe is enabled
 RW # isn't present, thus by default it is grounded
 */
-LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
     
 
 
@@ -39,7 +39,7 @@ void setup() {
     Wire.begin();
     lcd.begin(16,2);
     
-
+    Serial.println("Test");
 
 
     //mutex(s)

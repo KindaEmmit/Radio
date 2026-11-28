@@ -7,9 +7,10 @@
 #include <TEA5767Radio.h>
 #include "taskDefs.h"
 
-volatile int oldFreq = 899;
+
 
 void InputSamplingTask(void *pvParameters) {
+    volatile int oldFreq = -1;
     /* TODO */
     //SDA (i2c) data goes to pin A4
     //SCL (i2c) clock goes to pin A5
@@ -25,6 +26,7 @@ void InputSamplingTask(void *pvParameters) {
         if(xSemaphoreTake(mutex_for_data, portMAX_DELAY) == pdTRUE){ //might need to make this i2c mutex
             if(oldFreq != freqValue){
                 radio.setFrequency(freqValue/10.0);
+                oldFreq = freqValue;
             }
             xSemaphoreGive(mutex_for_data);
         }    
