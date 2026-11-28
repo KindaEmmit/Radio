@@ -25,11 +25,11 @@ void TunerControlTask(void *pvParameters) {
         if(xSemaphoreTake(mutex_for_data, portMAX_DELAY) == pdTRUE){
             if(goFavoriteStation){                  //write value 
                 freqValue = favoriteStation;
-                previous_station = freqValue;
+                previous_station = digitalValue;
                 goFavoriteStation = false;
-            }else if(abs(freqValue - previous_station) > 3){ //the +/- 3 is to help ignore noise 
-                freqValue++;
-                previous_station = freqValue;
+            }else if(abs(digitalValue - previous_station) >= 2){ //the +/- 2 is to help ignore noise 
+                freqValue = (int)digitalValue;
+                previous_station = digitalValue;
             }
             //end mutex
             xSemaphoreGive(mutex_for_data);
