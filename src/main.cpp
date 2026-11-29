@@ -72,7 +72,7 @@ void DisplayTask(void *pvParameters) { // This task displays the currect and sav
             lcd.print("FM Freq: " + String(data.frequency)); // Print current frequency on top line
             lcd.setCursor(0, 1);
             if (data.saved_frequency > 0) {
-                lcd.print("Saved Freq: " + String(data.saved_frequency)); // Print saved frequency on bottom line
+                lcd.print("Saved Freq:" + String(data.saved_frequency)); // Print saved frequency on bottom line
             } else {
                 lcd.print("Saved Freq: N/A"); // If a frequency hasn't been saved yet, display this on bottom line instead
             }
